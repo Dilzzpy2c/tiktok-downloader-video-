@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dilzz Project - TikTok Downloader</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-card">
+        <header class="brand-section">
+            <img src="logo-dilzz.png" alt="Dilzz Project Logo" class="brand-logo">
+            <h2 class="brand-name">Dilzz Project</h2>
+            <span class="status-badge">Official Tool</span>
+        </header>
+
+        <section class="content">
+            <h1>TikTok Downloader</h1>
+            <p>Download video TikTok tanpa watermark dengan kualitas terbaik.</p>
+
+            <div class="search-box">
+                <input type="text" id="tiktokUrl" placeholder="Tempel link video TikTok di sini...">
+                <button onclick="processDownload()">Download</button>
+            </div>
+
+            <div id="loader" class="hidden">Memproses permintaan...</div>
+            <div id="result" class="result-box hidden"></div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 <strong>Dilzz Project</strong>. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #1a1a1a;
+}
+
+.main-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.brand-section {
+    margin-bottom: 40px;
+}
+
+.brand-logo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #f0f0f0;
+    margin-bottom: 15px;
+}
+
+.brand-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+}
+
+.status-badge {
+    font-size: 11px;
+    background: #e8f0fe;
+    color: #1a73e8;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #000;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #333;
+    transform: translateY(-2px);
+}
+
+.result-box {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 12px;
+    border: 1px dashed #ccc;
+}
+
+.hidden { display: none; }
+
+footer {
+    margin-top: 60px;
+    font-size: 0.85rem;
+    color: #bbb;
+}function processDownload() {
+    const url = document.getElementById('tiktokUrl').value;
+    const resultBox = document.getElementById('result');
+    const loader = document.getElementById('loader');
+
+    if (!url) {
+        alert("Mohon masukkan URL video!");
+        return;
+    }
+
+    // Tampilkan loader
+    loader.classList.remove('hidden');
+    resultBox.classList.add('hidden');
+
+    // Simulasi proses ke server Dilzz Project
+    setTimeout(() => {
+        loader.classList.add('hidden');
+        resultBox.classList.remove('hidden');
+        
+        resultBox.innerHTML = `
+            <p style="color: #22c55e; font-weight: 600; margin-bottom: 10px;">Video Berhasil Ditemukan!</p>
+            <button onclick="alert('File siap diunduh!')" style="background: #22c55e;">Download Sekarang</button>
+        `;
+    }, 2000);
+}
